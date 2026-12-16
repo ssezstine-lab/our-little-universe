@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ❤️</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,serif;
+  background:linear-gradient(135deg,#260b20,#701c42,#b34b69);
+  color:white;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  overflow-x:hidden;
+}
+
+.card {
+  width:100%;
+  max-width:430px;
+  padding:35px 22px;
+  border:1px solid #ffffff40;
+  border-radius:25px;
+  background:#ffffff15;
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 50px #0005;
+}
+
+h1 { font-size:30px; }
+h2 { color:#ffd3df; }
+
+p {
+  font-size:17px;
+  line-height:1.7;
+}
+
+.heart {
+  font-size:65px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform:scale(1.2); }
+}
+
+button {
+  border:0;
+  border-radius:30px;
+  padding:14px 25px;
+  margin:10px 5px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#ffb6c9;
+  color:#5b1736;
+}
+
+button:hover { transform:scale(1.05); }
+
+.hidden { display:none; }
+
+.small {
+  font-size:13px;
+  opacity:.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<section id="opening">
+  <div class="heart">💌</div>
+  <h1>Hey Beautiful!</h1>
+  <p>
+    Someone has prepared a little surprise for you.
+    <br>
+    And yes... that someone is your favourite person. 😂
+  </p>
+  <button onclick="start()">OPEN MY SURPRISE ❤️</button>
+</section>
+
+<section id="funny" class="hidden">
+  <div class="heart">😂</div>
+  <h1>First, a serious question!</h1>
+  <h2>Do you know how annoying you are?</h2>
+  <p>Especially when you're being dramatic. 🤣</p>
+  <button onclick="funnyAnswer()">YES, I KNOW 😂</button>
+  <button onclick="funnyAnswer()">NO, I'M INNOCENT 😇</button>
+  <p id="funnyReply"></p>
+</section>
+
+<section id="love" class="hidden">
+  <div class="heart">❤️</div>
+  <h1>But listen...</h1>
+  <p>
+    Jokes aside, you are one of the most
+    beautiful parts of my life.
+  </p>
+  <p>
+    You make ordinary days special,
+    my smiles bigger and my world a little brighter.
+  </p>
+  <button onclick="showFinal()">TELL ME MORE 🥺</button>
+</section>
+
+<section id="final" class="hidden">
+  <div class="heart">💖</div>
+  <h1>My Favourite Person</h1>
+  <p>
+    I don't promise that every day will be perfect.
+    But I promise to keep choosing you,
+    keep making you laugh and keep creating
+    beautiful memories together.
+  </p>
+
+  <h2>Out of everyone in this world...</h2>
+  <h1>I'd still choose YOU. ❤️</h1>
+
+  <p>Thank you for being my favourite hello
+  and my hardest goodbye.</p>
+
+  <button onclick="celebrate()">ONE BIG HUG! 🫂</button>
+  <p id="hug"></p>
+  <p class="small">Made with love, just for you. ❤️</p>
+</section>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll("section").forEach(s => {
+    s.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function start() {
+  show("funny");
+}
+
+function funnyAnswer() {
+  document.getElementById("funnyReply").innerHTML =
+  "HAHAHA! 😂 Whatever you say, you're still my favourite headache. ❤️";
+  setTimeout(() => show("love"),2500);
+}
+
+function showFinal() {
+  show("final");
+}
+
+function celebrate() {
+  document.getElementById("hug").innerHTML =
+  "Sending you unlimited hugs and kisses! 💋❤️🫂";
+  for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.style.position="fixed";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="-30px";
+    h.style.fontSize="25px";
+    h.style.pointerEvents="none";
+    document.body.appendChild(h);
+    h.animate([
+      {transform:"translateY(0)"},
+      {transform:"translateY(110vh)"}
+    ],{duration:2500});
+    setTimeout(()=>h.remove(),2500);
+  }
+}
+</script>
+
+</body>
+</html>
