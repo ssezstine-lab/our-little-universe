@@ -3,180 +3,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Universe ❤️</title>
+
+<title>For Baby Tessa ❤️</title>
 
 <style>
-* { box-sizing:border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin:0;
-  min-height:100vh;
-  font-family:Georgia,serif;
-  background:linear-gradient(135deg,#260b20,#701c42,#b34b69);
-  color:white;
-  text-align:center;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  overflow-x:hidden;
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(145deg,#180817,#52152f,#9c3457);
+font-family:Georgia,serif;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+overflow-x:hidden;
 }
 
-.card {
-  width:100%;
-  max-width:430px;
-  padding:35px 22px;
-  border:1px solid #ffffff40;
-  border-radius:25px;
-  background:#ffffff15;
-  backdrop-filter:blur(12px);
-  box-shadow:0 15px 50px #0005;
+.card{
+width:100%;
+max-width:430px;
+padding:35px 23px;
+border:1px solid #ffffff35;
+border-radius:28px;
+background:#ffffff12;
+backdrop-filter:blur(15px);
+box-shadow:0 15px 60px #0006;
+position:relative;
+z-index:2;
 }
 
-h1 { font-size:30px; }
-h2 { color:#ffd3df; }
+h1{font-size:32px;color:#ffe1e9}
+h2{color:#ffc3d5;font-size:22px}
 
-p {
-  font-size:17px;
-  line-height:1.7;
+p{
+font-size:17px;
+line-height:1.8;
 }
 
-.heart {
-  font-size:65px;
-  animation:beat 1s infinite;
+.heart{
+font-size:65px;
+animation:beat 1.2s infinite;
 }
 
-@keyframes beat {
-  50% { transform:scale(1.2); }
+@keyframes beat{
+50%{transform:scale(1.2)}
 }
 
-button {
-  border:0;
-  border-radius:30px;
-  padding:14px 25px;
-  margin:10px 5px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-  background:#ffb6c9;
-  color:#5b1736;
+button{
+background:linear-gradient(135deg,#ffb6ca,#ffe0e8);
+color:#601b37;
+border:0;
+border-radius:30px;
+padding:15px 24px;
+margin:9px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
 }
 
-button:hover { transform:scale(1.05); }
+button:active{transform:scale(.95)}
 
-.hidden { display:none; }
+.hidden{display:none}
 
-.small {
-  font-size:13px;
-  opacity:.8;
+.tamil{
+color:#ffd0df;
+font-size:19px;
 }
 
+.small{font-size:13px;opacity:.8}
+
+.float{
+position:fixed;
+bottom:-30px;
+animation:rise 7s linear forwards;
+pointer-events:none;
+z-index:1;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+#music{
+position:fixed;
+top:15px;
+right:12px;
+z-index:5;
+font-size:12px;
+padding:10px;
+}
 </style>
 </head>
 
 <body>
 
+<button id="music" onclick="musicToggle()">🎵 Music OFF</button>
+
 <div class="card">
 
-<section id="opening">
-  <div class="heart">💌</div>
-  <h1>Hey Beautiful!</h1>
-  <p>
-    Someone has prepared a little surprise for you.
-    <br>
-    And yes... that someone is your favourite person. 😂
-  </p>
-  <button onclick="start()">OPEN MY SURPRISE ❤️</button>
+<section id="one">
+<div class="heart">💌</div>
+<h1>Hey Baby Tessa!</h1>
+
+<p>
+Someone has prepared something special for you.
+<br><br>
+And no, you cannot escape this surprise. 😂
+</p>
+
+<h2>Ready, my girl?</h2>
+
+<button onclick="showPage('two')">
+OPEN YOUR SURPRISE ❤️
+</button>
 </section>
 
-<section id="funny" class="hidden">
-  <div class="heart">😂</div>
-  <h1>First, a serious question!</h1>
-  <h2>Do you know how annoying you are?</h2>
-  <p>Especially when you're being dramatic. 🤣</p>
-  <button onclick="funnyAnswer()">YES, I KNOW 😂</button>
-  <button onclick="funnyAnswer()">NO, I'M INNOCENT 😇</button>
-  <p id="funnyReply"></p>
+<section id="two" class="hidden">
+<div class="heart">😂</div>
+
+<h1>First Question!</h1>
+
+<h2>Baby, are you always this dramatic?</h2>
+
+<p>Be honest. I already know the answer. 🤣</p>
+
+<button onclick="funny()">YES, I AM 😂</button>
+
+<button onclick="funny()">NO, YOU ARE! 🙄</button>
+
+<p id="answer"></p>
 </section>
 
-<section id="love" class="hidden">
-  <div class="heart">❤️</div>
-  <h1>But listen...</h1>
-  <p>
-    Jokes aside, you are one of the most
-    beautiful parts of my life.
-  </p>
-  <p>
-    You make ordinary days special,
-    my smiles bigger and my world a little brighter.
-  </p>
-  <button onclick="showFinal()">TELL ME MORE 🥺</button>
+<section id="three" class="hidden">
+
+<div class="heart">🥰</div>
+
+<h1>Okay, jokes aside...</h1>
+
+<p>
+Baby Tessa, you know something?
+<br><br>
+You have this special way of making my ordinary days feel extraordinary.
+</p>
+
+<p class="tamil">
+Unna paatha podhum, enakku santhosham. ❤️
+</p>
+
+<p>
+Just seeing your smile makes my day better.
+</p>
+
+<button onclick="showPage('four')">
+AWW, CONTINUE 🥺
+</button>
+
 </section>
 
-<section id="final" class="hidden">
-  <div class="heart">💖</div>
-  <h1>My Favourite Person</h1>
-  <p>
-    I don't promise that every day will be perfect.
-    But I promise to keep choosing you,
-    keep making you laugh and keep creating
-    beautiful memories together.
-  </p>
+<section id="four" class="hidden">
 
-  <h2>Out of everyone in this world...</h2>
-  <h1>I'd still choose YOU. ❤️</h1>
+<div class="heart">❤️</div>
 
-  <p>Thank you for being my favourite hello
-  and my hardest goodbye.</p>
+<h1>One Little Truth</h1>
 
-  <button onclick="celebrate()">ONE BIG HUG! 🫂</button>
-  <p id="hug"></p>
-  <p class="small">Made with love, just for you. ❤️</p>
+<p>
+I may tease you, annoy you and disturb you every day...
+</p>
+
+<p class="tamil">
+Aana unna romba romba pidikkum, Baby. ❤️
+</p>
+
+<p>
+I don't need a perfect love story.
+I just want a beautiful story with you.
+</p>
+
+<button onclick="showPage('five')">
+ONE MORE SURPRISE 💕
+</button>
+
+</section>
+
+<section id="five" class="hidden">
+
+<div class="heart">🌹</div>
+
+<h1>My Baby Tessa</h1>
+
+<h2>En Uyire ❤️</h2>
+
+<p>
+If life gives me a thousand reasons to smile,
+I hope you're one of them every single day.
+</p>
+
+<p class="tamil">
+Namma rendu perum serndhu,
+innum neraya memories create pannuvom.
+</p>
+
+<p>
+More laughter. More adventures.
+More silly fights. More hugs.
+And more beautiful tomorrows.
+</p>
+
+<button onclick="showPage('six')">
+THE FINAL MESSAGE 💍
+</button>
+
+</section>
+
+<section id="six" class="hidden">
+
+<div class="heart">💖</div>
+
+<h1>One Last Thing...</h1>
+
+<p>
+Out of all the people in this world,
+I'm grateful that our paths crossed.
+</p>
+
+<h2>I choose you, Baby Tessa.</h2>
+
+<p class="tamil">
+Indrum, endrum...
+Un kooda dhaan. ❤️
+</p>
+
+<h1>Forever & Always ♾️</h1>
+
+<button onclick="hug()">
+SEND ME A HUG! 🫂
+</button>
+
+<p id="hugmessage"></p>
+
+<p class="small">
+Made with endless love, just for you.
+<br>
+— Your Favourite Headache 😂❤️
+</p>
+
 </section>
 
 </div>
 
 <script>
-function show(id) {
-  document.querySelectorAll("section").forEach(s => {
-    s.classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
+
+function showPage(id){
+document.querySelectorAll("section").forEach(s=>{
+s.classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
 }
 
-function start() {
-  show("funny");
+function funny(){
+document.getElementById("answer").innerHTML=
+"HAHAHA! 😂 Whatever you say, Baby. You're still my favourite headache. ❤️";
+
+setTimeout(()=>showPage("three"),2500);
 }
 
-function funnyAnswer() {
-  document.getElementById("funnyReply").innerHTML =
-  "HAHAHA! 😂 Whatever you say, you're still my favourite headache. ❤️";
-  setTimeout(() => show("love"),2500);
+function hearts(){
+let symbols=["❤️","💕","💗","🌸","✨"];
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="float";
+h.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(18+Math.random()*20)+"px";
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+},650);
 }
 
-function showFinal() {
-  show("final");
+function hug(){
+document.getElementById("hugmessage").innerHTML=
+"Unlimited hugs and kisses for you, Baby Tessa! 💋🫂❤️";
+
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="float";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+}
 }
 
-function celebrate() {
-  document.getElementById("hug").innerHTML =
-  "Sending you unlimited hugs and kisses! 💋❤️🫂";
-  for(let i=0;i<20;i++){
-    let h=document.createElement("div");
-    h.innerHTML="❤️";
-    h.style.position="fixed";
-    h.style.left=Math.random()*100+"vw";
-    h.style.top="-30px";
-    h.style.fontSize="25px";
-    h.style.pointerEvents="none";
-    document.body.appendChild(h);
-    h.animate([
-      {transform:"translateY(0)"},
-      {transform:"translateY(110vh)"}
-    ],{duration:2500});
-    setTimeout(()=>h.remove(),2500);
-  }
+let audio;
+let musicOn=false;
+let timer;
+
+function musicToggle(){
+
+if(musicOn){
+clearInterval(timer);
+musicOn=false;
+document.getElementById("music").innerHTML="🎵 Music OFF";
+return;
 }
+
+let AudioContext=window.AudioContext||window.webkitAudioContext;
+audio=new AudioContext();
+audio.resume();
+
+let notes=[261.63,329.63,392,329.63,293.66,349.23,392,349.23];
+let i=0;
+
+function play(){
+let osc=audio.createOscillator();
+let gain=audio.createGain();
+
+osc.frequency.value=notes[i%notes.length];
+osc.type="sine";
+gain.gain.setValueAtTime(0.045,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.7);
+
+osc.connect(gain);
+gain.connect(audio.destination);
+
+osc.start();
+osc.stop(audio.currentTime+0.7);
+
+i++;
+}
+
+play();
+timer=setInterval(play,850);
+musicOn=true;
+document.getElementById("music").innerHTML="🎵 Music ON";
+}
+
+hearts();
+
 </script>
 
 </body>
